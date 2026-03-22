@@ -233,9 +233,18 @@ class MovementModelService:
     def predict_window(self, window_df: pd.DataFrame, user_mean: pd.Series, user_std: pd.Series) -> str:
         window_df = self.compute_magnitude(window_df)
         feats = self.extract_features(window_df)
-        feature_columns = list(feats.keys())
-        x = np.array([[feats[column] for column in feature_columns]], dtype=float)
-        x_scaled = self.global_scaler.transform(x)
+
+        if hasattr(self.global_scaler, "feature_names_in_"):
+            feature_columns = [str(column) for column in self.global_scaler.feature_names_in_]
+            x_input = pd.DataFrame(
+                [{column: float(feats.get(column, 0.0)) for column in feature_columns}],
+                columns=feature_columns,
+            )
+        else:
+            feature_columns = list(feats.keys())
+            x_input = np.array([[feats[column] for column in feature_columns]], dtype=float)
+
+        x_scaled = self.global_scaler.transform(x_input)
         x_personal = self.personalize_features(x_scaled, feature_columns, user_mean, user_std)
         prediction = self.model.predict(x_personal)[0]
         return str(prediction)
