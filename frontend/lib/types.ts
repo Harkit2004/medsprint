@@ -20,3 +20,23 @@ export type PredictResponse = {
   ankle_yaw: number;
   samples_in_buffer: number;
 };
+
+export type UpperBodyPose = {
+  tracked: boolean;
+  leftArmLift: number;
+  rightArmLift: number;
+  leftArmSpread: number;
+  rightArmSpread: number;
+  leftArmForward: number;
+  rightArmForward: number;
+  leftElbowBend: number;
+  rightElbowBend: number;
+  leftForearmYaw: number;
+  rightForearmYaw: number;
+  shoulderRoll: number;
+  torsoLean: number;
+  torsoTwist: number;
+  headTilt: number;
+  headNod: number;
+  headYaw: number;
+};
